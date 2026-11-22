@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopDynamic - E-commerce</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            color: #198754;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px #ddd;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            transition: 0.3s;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: gray;
+            font-size: 13px;
+        }
+
+        .discount {
+            background: #d1e7dd;
+            color: green;
+            padding: 4px 7px;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+
+        .rating {
+            color: orange;
+        }
+
+        .add-btn {
+            background: #198754;
+            color: white;
+            border: none;
+        }
+
+        .add-btn:hover {
+            background: #146c43;
+            color: white;
+        }
+
+        .cart-box {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+            position: sticky;
+            top: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .quantity-btn {
+            border: 1px solid #ccc;
+            background: white;
+            padding: 2px 9px;
+            border-radius: 4px;
+        }
+
+        .total {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .out-stock {
+            background: red;
+            color: white;
+            padding: 5px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 767px) {
+            .cart-box {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar p-3 mb-4">
+        <div class="container">
+            <span class="brand">ShopDynamic</span>
+
+            <div>
+                <a class="text-dark text-decoration-none me-3" href="#">Home</a>
+                <a class="text-dark text-decoration-none me-3" href="#products">Shop</a>
+
+                <button class="btn btn-success" onclick="scrollToCart()">
+                    🛒 Cart <span id="cartCount" class="badge bg-light text-dark">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container">
+
+        <h2 class="mb-4">Our Products</h2>
+
+        <div class="row g-4">
+
+            <!-- Product Section -->
+            <div class="col-lg-9" id="products">
+
+                <div class="row g-4" id="productContainer">
+
+                    <!-- Products will be displayed here using JavaScript -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Shopping Cart Section -->
+            <div class="col-lg-3" id="cart">
+
+                <div class="cart-box">
+
+                    <h4>Shopping Cart</h4>
+
+                    <hr>
+
+                    <div id="cartItems">
+                        <p class="text-muted">Your cart is empty.</p>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <strong>Grand Total:</strong>
+
+                        <span class="total" id="grandTotal">
+                            ₹0
+                        </span>
+                    </div>
+
+                    <button class="btn btn-success w-100 mt-3"
+                        onclick="checkout()">
+                        Proceed to Checkout
+                    </button>
+
+                    <p id="message" class="text-success small mt-2"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // 1. Static Array of Products
+
+        const products = [
+
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                price: 2499,
+                originalPrice: 3499,
+                discount: 29,
+                description: "Comfortable wireless headphones with clear sound and deep bass.",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+                category: "Electronics",
+                rating: 4.5,
+                inStock: true
+            },
+
+            {
+                id: 2,
+                name: "Smart Watch",
+                price: 1999,
+                originalPrice: 2999,
+                discount: 33,
+                description: "A stylish smartwatch for fitness tracking and daily use.",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+                category: "Accessories",
+                rating: 4.2,
+                inStock: true
+            },
+
+            {
+                id: 3,
+                name: "Running Shoes",
+                price: 1799,
+                originalPrice: 2499,
+                discount: 28,
+                description: "Lightweight running shoes designed for comfort and everyday workouts.",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+                category: "Footwear",
+                rating: 4.4,
+                inStock: true
+            },
+
+            {
+                id: 4,
+                name: "Travel Backpack",
+                price: 1299,
+                originalPrice: 1999,
+                discount: 35,
+                description: "A spacious backpack suitable for college, office, and travel.",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+                category: "Bags",
+                rating: 4.3,
+                inStock: true
+            },
+
+            {
+                id: 5,
+                name: "Digital Camera",
+                price: 15999,
+                originalPrice: 18999,
+                discount: 16,
+                description: "Capture memorable moments with a compact digital camera.",
+                image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+                category: "Electronics",
+                rating: 4.6,
+                inStock: true
+            },
+
+            {
+                id: 6,
+                name: "Sunglasses",
+                price: 899,
+                originalPrice: 1499,
+                discount: 40,
+                description: "Modern sunglasses with a stylish frame for everyday wear.",
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",
+                category: "Fashion",
+                rating: 4.1,
+                inStock: true
+            },
+
+            {
+                id: 7,
+                name: "Coffee Maker",
+                price: 3499,
+                originalPrice: 4499,
+                discount: 22,
+                description: "Prepare fresh coffee at home with this easy-to-use coffee maker.",
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500",
+                category: "Home Appliances",
+                rating: 4.4,
+                inStock: false
+            }
+
+        ];
+
+
+        // Shopping Cart Array
+
+        let cart = [];
+
+
+        // 2. Display Products Dynamically
+
+        function displayProducts() {
+
+            let container = document.getElementById("productContainer");
+
+            container.innerHTML = "";
+
+            products.forEach(function(product) {
+
+                let stockButton;
+
+                if(product.inStock) {
+
+                    stockButton = `
+                        <button class="btn add-btn w-100 mt-3"
+                        onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    `;
+
+                } else {
+
+                    stockButton = `
+                        <button class="btn btn-secondary w-100 mt-3" disabled>
+                            Out of Stock
+                        </button>
+                    `;
+
+                }
+
+
+                let stockLabel = product.inStock ? "" :
+                    `<span class="out-stock">OUT OF STOCK</span>`;
+
+
+                container.innerHTML += `
+
+                    <div class="col-sm-6 col-md-4">
+
+                        <div class="card product-card">
+
+                            <div class="position-relative">
+
+                                ${stockLabel}
+
+                                <img src="${product.image}"
+                                class="product-image"
+                                alt="${product.name}">
+
+                            </div>
+
+                            <div class="card-body d-flex flex-column">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <h5>${product.name}</h5>
+
+                                    <span class="rating">
+                                        ★ ${product.rating}
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted small">
+                                    ${product.category}
+                                </p>
+
+                                <p class="small">
+                                    ${product.description}
+                                </p>
+
+                                <div class="mt-auto">
+
+                                    <span class="product-price">
+                                        ₹${product.price}
+                                    </span>
+
+                                    <span class="old-price">
+                                        ₹${product.originalPrice}
+                                    </span>
+
+                                    <span class="discount">
+                                        ${product.discount}% OFF
+                                    </span>
+
+                                    ${stockButton}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+        // 3. Add Product to Cart
+
+        function addToCart(id) {
+
+            let product = products.find(function(item) {
+
+                return item.id === id;
+
+            });
+
+
+            if(!product || !product.inStock) {
+
+                alert("Product is out of stock!");
+
+                return;
+
+            }
+
+
+            let existingProduct = cart.find(function(item) {
+
+                return item.id === id;
+
+            });
+
+
+            if(existingProduct) {
+
+                existingProduct.quantity++;
+
+            } else {
+
+                cart.push({
+
+                    id: id,
+                    quantity: 1
+
+                });
+
+            }
+
+            document.getElementById("message").innerHTML = "";
+
+            displayCart();
+
+        }
+
+
+        // 4. Increase or Decrease Quantity
+
+        function changeQuantity(id, change) {
+
+            let item = cart.find(function(product) {
+
+                return product.id === id;
+
+            });
+
+
+            if(!item) return;
+
+
+            item.quantity += change;
+
+
+            if(item.quantity <= 0) {
+
+                cart = cart.filter(function(product) {
+
+                    return product.id !== id;
+
+                });
+
+            }
+
+
+            displayCart();
+
+        }
+
+
+        // 5. Display Shopping Cart
+
+        function displayCart() {
+
+            let cartItems = document.getElementById("cartItems");
+
+            let grandTotal = 0;
+
+            let totalQuantity = 0;
+
+            cartItems.innerHTML = "";
+
+
+            if(cart.length === 0) {
+
+                cartItems.innerHTML =
+                    "<p class='text-muted'>Your cart is empty.</p>";
+
+            }
+
+
+            cart.forEach(function(item) {
+
+                let product = products.find(function(p) {
+
+                    return p.id === item.id;
+
+                });
+
+
+                let subtotal = product.price * item.quantity;
+
+                grandTotal += subtotal;
+
+                totalQuantity += item.quantity;
+
+
+                cartItems.innerHTML += `
+
+                    <div class="cart-item">
+
+                        <img src="${product.image}"
+                        class="cart-image"
+                        alt="${product.name}">
+
+                        <div class="cart-details">
+
+                            <strong class="small">
+                                ${product.name}
+                            </strong>
+
+                            <p class="small mb-1">
+                                ₹${product.price}
+                            </p>
+
+                            <div>
+
+                                <button class="quantity-btn"
+                                onclick="changeQuantity(${product.id}, -1)">
+                                    -
+                                </button>
+
+                                <span class="mx-2">
+                                    ${item.quantity}
+                                </span>
+
+                                <button class="quantity-btn"
+                                onclick="changeQuantity(${product.id}, 1)">
+                                    +
+                                </button>
+
+                            </div>
+
+                            <p class="small text-muted mt-1 mb-0">
+                                Subtotal: ₹${subtotal.toLocaleString("en-IN")}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            document.getElementById("grandTotal").innerHTML =
+                "₹" + grandTotal.toLocaleString("en-IN");
+
+
+            document.getElementById("cartCount").innerHTML =
+                totalQuantity;
+
+        }
+
+
+        // 6. Checkout Function
+
+        function checkout() {
+
+            if(cart.length === 0) {
+
+                document.getElementById("message").innerHTML =
+                    "Please add products to your cart first.";
+
+            } else {
+
+                document.getElementById("message").innerHTML =
+                    "Your order is ready for checkout!";
+
+            }
+
+        }
+
+
+        // 7. Scroll to Shopping Cart
+
+        function scrollToCart() {
+
+            document.getElementById("cart").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // Initial Display
+
+        displayProducts();
+
+        displayCart();
+
+    </script>
+
+</body>
+</html>
