@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicWave – Music Platform Interface</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">🎵 Music<span>Wave</span></div>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#home" class="nav-link active">🏠 <span>Home</span></a></li>
+        <li><a href="#trending" class="nav-link">🔥 <span>Trending</span></a></li>
+        <li><a href="#discover" class="nav-link">🧭 <span>Discover</span></a></li>
+        <li><a href="#artists" class="nav-link">🎤 <span>Artists</span></a></li>
+        <li><a href="#albums" class="nav-link">💿 <span>Albums</span></a></li>
+        <li><a href="#favorites" class="nav-link">❤️ <span>Favorites</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <header class="topbar">
+      <input type="search" id="searchInput" class="search" placeholder="🔍 Search songs, albums...">
+    </header>
+
+    <section id="home" class="hero glass">
+      <div>
+        <p class="small">Welcome back 👋</p>
+        <h1>Feel the Wave of Music</h1>
+        <p>Discover fresh albums, trending songs and your favourite moods.</p>
+        <button class="btn" id="heroPlay">▶ Play Featured</button>
+      </div>
+      <img src="https://picsum.photos/seed/featured/260/260" alt="Featured music banner" class="hero-img">
+    </section>
+
+    <section id="discover">
+      <h2>Discover by Category</h2>
+      <div class="categories">
+        <button class="chip active">All</button>
+        <button class="chip">Pop</button>
+        <button class="chip">Lo-fi</button>
+        <button class="chip">EDM</button>
+        <button class="chip">Chill</button>
+      </div>
+    </section>
+
+    <section id="albums">
+      <h2>Popular Albums</h2>
+      <div class="album-grid" id="albumGrid">
+        <article class="album-card glass" data-genre="Pop">
+          <img src="https://picsum.photos/seed/album1/300" alt="Neon Dreams album cover">
+          <h3>Neon Dreams</h3><p>Pop</p>
+        </article>
+        <article class="album-card glass" data-genre="Lo-fi">
+          <img src="https://picsum.photos/seed/album2/300" alt="Midnight Study album cover">
+          <h3>Midnight Study</h3><p>Lo-fi</p>
+        </article>
+        <article class="album-card glass" data-genre="EDM">
+          <img src="https://picsum.photos/seed/album3/300" alt="Electric Pulse album cover">
+          <h3>Electric Pulse</h3><p>EDM</p>
+        </article>
+        <article class="album-card glass" data-genre="Chill">
+          <img src="https://picsum.photos/seed/album4/300" alt="Ocean Breeze album cover">
+          <h3>Ocean Breeze</h3><p>Chill</p>
+        </article>
+        <article class="album-card glass" data-genre="Pop">
+          <img src="https://picsum.photos/seed/album5/300" alt="Golden Hour album cover">
+          <h3>Golden Hour</h3><p>Pop</p>
+        </article>
+        <article class="album-card glass" data-genre="Lo-fi">
+          <img src="https://picsum.photos/seed/album6/300" alt="Rainy Window album cover">
+          <h3>Rainy Window</h3><p>Lo-fi</p>
+        </article>
+        <article class="album-card glass" data-genre="EDM">
+          <img src="https://picsum.photos/seed/album7/300" alt="Bass Galaxy album cover">
+          <h3>Bass Galaxy</h3><p>EDM</p>
+        </article>
+        <article class="album-card glass" data-genre="Chill">
+          <img src="https://picsum.photos/seed/album8/300" alt="Soft Clouds album cover">
+          <h3>Soft Clouds</h3><p>Chill</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="trending">
+      <h2>Trending Songs</h2>
+      <ul class="song-list glass" id="songList">
+        <li class="song" data-index="0">
+          <img src="https://picsum.photos/seed/song1/80" alt="Starlight Drive artwork">
+          <div class="song-info"><h4>Starlight Drive</h4><p>Aria Nova</p></div>
+          <span class="time">3:45</span>
+        </li>
+        <li class="song" data-index="1">
+          <img src="https://picsum.photos/seed/song2/80" alt="Late Night Coffee artwork">
+          <div class="song-info"><h4>Late Night Coffee</h4><p>Lofi Lane</p></div>
+          <span class="time">2:58</span>
+        </li>
+        <li class="song" data-index="2">
+          <img src="https://picsum.photos/seed/song3/80" alt="Voltage artwork">
+          <div class="song-info"><h4>Voltage</h4><p>DJ Kairo</p></div>
+          <span class="time">3:20</span>
+        </li>
+        <li class="song" data-index="3">
+          <img src="https://picsum.photos/seed/song4/80" alt="Drifting Waves artwork">
+          <div class="song-info"><h4>Drifting Waves</h4><p>Sea &amp; Sky</p></div>
+          <span class="time">4:05</span>
+        </li>
+        <li class="song" data-index="4">
+          <img src="https://picsum.photos/seed/song5/80" alt="Sunset Boulevard artwork">
+          <div class="song-info"><h4>Sunset Boulevard</h4><p>Mira Skye</p></div>
+          <span class="time">3:33</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="artists">
+      <h2>Top Artists</h2>
+      <div class="artist-row">
+        <div class="artist"><img src="https://picsum.photos/seed/artist1/120" alt="Aria Nova"><p>Aria Nova</p></div>
+        <div class="artist"><img src="https://picsum.photos/seed/artist2/120" alt="Lofi Lane"><p>Lofi Lane</p></div>
+        <div class="artist"><img src="https://picsum.photos/seed/artist3/120" alt="DJ Kairo"><p>DJ Kairo</p></div>
+        <div class="artist"><img src="https://picsum.photos/seed/artist4/120" alt="Sea and Sky"><p>Sea &amp; Sky</p></div>
+        <div class="artist"><img src="https://picsum.photos/seed/artist5/120" alt="Mira Skye"><p>Mira Skye</p></div>
+      </div>
+    </section>
+
+    <section id="favorites">
+      <h2>Favorites</h2>
+      <div class="glass empty">❤️ Your favorite songs will appear here in a future version.</div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Player -->
+  <footer class="player glass">
+    <div class="now-playing">
+      <img src="https://picsum.photos/seed/song1/80" alt="Current song artwork" id="playerImg">
+      <div><h4 id="playerTitle">Starlight Drive</h4><p id="playerArtist">Aria Nova</p></div>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous">⏮</button>
+      <button id="playBtn" class="play" aria-label="Play or Pause">▶</button>
+      <button id="nextBtn" aria-label="Next">⏭</button>
+    </div>
+    <div class="progress-box">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progress" min="0" max="100" value="0">
+      <span id="totalTime">3:45</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
